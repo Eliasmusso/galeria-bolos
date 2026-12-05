@@ -48,6 +48,7 @@ src/utils/seo.ts           JSON-LD builders
 ## Adding content files
 
 - **Work photos:** `src/assets/images/works/<work-id>.jpg` (the id is the YAML file name in `src/content/works/`). Placeholders disappear automatically.
+- **Newest works on the landing page:** the wall on the home page shows the 15 newest works. Set `added: YYYY-MM-DD` (the date a work came into the gallery) in its YAML file; works without a date come after the dated ones, in their `order`. The gallery page always lists every work.
 - **Hero 3D model:** `src/assets/models/hero.glb` plus a still `src/assets/models/hero-poster.webp`. The model faces +Z; nodes named `Head` and `Eyes` turn on their own, otherwise the whole model turns. Without a model the entrance photo is shown. three.js is loaded lazily only when a model exists.
 
 ## TODO convention

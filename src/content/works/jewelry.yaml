@@ -1,4 +1,5 @@
 # TODO: artist, real title, materials, price
+# TODO: added: YYYY-MM-DD, the date the work came into the gallery
 order: 12
 sku: BOL-012
 title: { en: Jewelry, es: Joyería }

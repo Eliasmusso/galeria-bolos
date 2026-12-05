@@ -1,4 +1,5 @@
 # TODO: real title, dimensions, price
+# TODO: added: YYYY-MM-DD, the date the work came into the gallery
 order: 4
 sku: BOL-004
 title: { en: Animal mask, es: Máscara de animal }

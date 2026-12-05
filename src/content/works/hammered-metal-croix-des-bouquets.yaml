@@ -1,4 +1,5 @@
 # TODO: artist, real title, dimensions, price
+# TODO: added: YYYY-MM-DD, the date the work came into the gallery
 order: 6
 sku: BOL-006
 title: { en: Hammered metal art, es: Arte en metal martillado }

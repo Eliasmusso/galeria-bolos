@@ -44,6 +44,20 @@ export async function getWorks(): Promise<Work[]> {
   return works.sort((a, b) => a.data.order - b.data.order);
 }
 
+/** Newest works first by `added`; works without a date follow in their `order`. */
+export async function getLatestWorks(limit = 15): Promise<Work[]> {
+  const works = await getWorks();
+  return works
+    .map((work, index) => ({ work, index }))
+    .sort((a, b) => {
+      const aTime = a.work.data.added?.getTime() ?? -Infinity;
+      const bTime = b.work.data.added?.getTime() ?? -Infinity;
+      return aTime === bTime ? a.index - b.index : bTime - aTime;
+    })
+    .slice(0, limit)
+    .map(({ work }) => work);
+}
+
 export function workPath(id: string, lang: Lang): string {
   return lang === 'es' ? `/es/galeria/${id}` : `/gallery/${id}`;
 }

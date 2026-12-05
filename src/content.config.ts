@@ -58,6 +58,8 @@ const works = defineCollection({
     priceOnRequest: z.boolean().default(true),
     status: z.enum(['available', 'reserved', 'sold']).default('available'),
     sku: z.string(),
+    /** Date the work came into the gallery (YYYY-MM-DD). The landing page wall shows the newest. */
+    added: z.coerce.date().optional(),
     order: z.number().int(),
     featured: z.boolean().default(false),
   }),

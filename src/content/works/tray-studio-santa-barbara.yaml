@@ -1,4 +1,5 @@
 # TODO: dimensions, price
+# TODO: added: YYYY-MM-DD, the date the work came into the gallery
 order: 8
 sku: BOL-008
 title: { en: Tray, es: Bandeja }

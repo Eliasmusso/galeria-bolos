@@ -1,4 +1,5 @@
 # TODO: real title, year, medium, dimensions, price
+# TODO: added: YYYY-MM-DD, the date the work came into the gallery
 order: 2
 sku: BOL-002
 featured: true

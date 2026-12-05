@@ -5,12 +5,12 @@ import GardenScroll from '../../components/landing/GardenScroll.astro';
 import WorksWall from '../../components/landing/WorksWall.astro';
 import { useTranslations } from '../../i18n/utils';
 import { gallerySchema, websiteSchema } from '../../utils/seo';
-import { getWorks } from '../../utils/works';
+import { getLatestWorks } from '../../utils/works';
 
 const lang = 'es';
 const t = useTranslations(lang);
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
-const works = await getWorks();
+const works = await getLatestWorks(15);
 ---
 
 <BaseLayout
@@ -19,6 +19,6 @@ const works = await getWorks();
   jsonLd={[websiteSchema(siteUrl, lang), gallerySchema(siteUrl)]}
 >
   <HomePlaceholder lang={lang} />
-  <GardenScroll lang={lang} />
   <WorksWall lang={lang} works={works} />
+  <GardenScroll lang={lang} />
 </BaseLayout>

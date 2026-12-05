@@ -43,7 +43,7 @@ export const ui = {
     'footer.localtime': 'Local time in Santo Domingo',
     'wall.title': '200+ works from both sides of the island',
     'wall.text':
-      'Paintings from Haiti and the Dominican Republic, papier-mâché, hammered metal and furniture from recycled tap-tap wood. Open any piece on the wall to see its details.',
+      'The newest arrivals: paintings from Haiti and the Dominican Republic, papier-mâché, hammered metal and furniture from recycled tap-tap wood. Open any piece on the wall to see its details.',
     'wall.all': 'All works in the gallery',
     'gallery.title': 'Gallery',
     'gallery.intro':
@@ -106,7 +106,7 @@ export const ui = {
     'footer.localtime': 'Hora local en Santo Domingo',
     'wall.title': 'Más de 200 obras de ambos lados de la isla',
     'wall.text':
-      'Pinturas de Haití y de la República Dominicana, papel maché, metal martillado y muebles de madera reciclada de tap-tap. Abre cualquier pieza de la pared para ver sus detalles.',
+      'Lo más reciente: pinturas de Haití y de la República Dominicana, papel maché, metal martillado y muebles de madera reciclada de tap-tap. Abre cualquier pieza de la pared para ver sus detalles.',
     'wall.all': 'Todas las obras de la galería',
     'gallery.title': 'Galería',
     'gallery.intro':

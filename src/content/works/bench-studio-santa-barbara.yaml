@@ -1,4 +1,5 @@
 # TODO: dimensions, price
+# TODO: added: YYYY-MM-DD, the date the work came into the gallery
 order: 10
 sku: BOL-010
 title: { en: Bench, es: Banco }
