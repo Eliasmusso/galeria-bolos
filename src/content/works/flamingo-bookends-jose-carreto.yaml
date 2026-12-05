@@ -1,0 +1,11 @@
+# TODO: dimensions, price
+order: 7
+sku: BOL-007
+title: { en: Flamingo bookends, es: Sujetalibros de flamencos }
+artist: jose-carreto
+category: papier-mache
+ratio: 4/5
+medium: { en: Papier-mâché, es: Papel maché }
+text:
+  en: A pair of flamingo bookends in papier-mâché by José Carreto.
+  es: Un par de sujetalibros de flamencos en papel maché de José Carreto.

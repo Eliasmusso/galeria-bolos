@@ -1,0 +1,11 @@
+# TODO: dimensions, price
+order: 10
+sku: BOL-010
+title: { en: Bench, es: Banco }
+artist: studio-santa-barbara
+category: furniture
+ratio: 16/9
+medium: { en: Recycled tap-tap wood, es: Madera reciclada de tap-tap }
+text:
+  en: A one-of-a-kind bench from Studio Santa Barbara, built from recycled tap-tap wood.
+  es: Un banco único del Studio Santa Barbara, hecho con madera reciclada de tap-tap.

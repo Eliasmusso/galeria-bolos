@@ -1,12 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomePlaceholder from '../../components/landing/HomePlaceholder.astro';
+import WorksWall from '../../components/landing/WorksWall.astro';
 import { useTranslations } from '../../i18n/utils';
 import { gallerySchema, websiteSchema } from '../../utils/seo';
+import { getWorks } from '../../utils/works';
 
 const lang = 'es';
 const t = useTranslations(lang);
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
+const works = await getWorks();
 ---
 
 <BaseLayout
@@ -15,4 +18,5 @@ const siteUrl = Astro.site ?? new URL(Astro.url.origin);
   jsonLd={[websiteSchema(siteUrl, lang), gallerySchema(siteUrl)]}
 >
   <HomePlaceholder lang={lang} />
+  <WorksWall lang={lang} works={works} />
 </BaseLayout>

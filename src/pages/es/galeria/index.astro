@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GalleryIndex from '../../../components/gallery/GalleryIndex.astro';
+import { useTranslations } from '../../../i18n/utils';
+import { galleryBreadcrumb } from '../../../utils/gallery';
+import { getWorks } from '../../../utils/works';
+
+const lang = 'es';
+const t = useTranslations(lang);
+const works = await getWorks();
+const siteUrl = Astro.site ?? new URL(Astro.url.origin);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('gallery.title')}
+  description={t('gallery.description')}
+  jsonLd={[galleryBreadcrumb(siteUrl, lang)]}
+>
+  <GalleryIndex lang={lang} works={works} />
+</BaseLayout>

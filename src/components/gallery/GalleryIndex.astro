@@ -1,0 +1,195 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import { artistName, workPath, type Work } from '../../utils/works';
+import WorkImage from '../ui/WorkImage.astro';
+
+interface Props {
+  lang: Lang;
+  works: Work[];
+}
+
+const { lang, works } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="intro grid" aria-labelledby="gallery-title">
+  <h1 id="gallery-title">{t('gallery.title')}</h1>
+  <p class="count t-headline">
+    {works.length} {t('gallery.count')}
+  </p>
+  <p class="lead">{t('gallery.intro')}</p>
+</section>
+
+<ul class="works grid" role="list">
+  {works.map((work) => (
+    <li class="work">
+      <a class="work-link" href={workPath(work.id, lang)}>
+        <WorkImage
+          work={work}
+          lang={lang}
+          sizes="(min-width: 1024px) 50vw, (min-width: 600px) 60vw, 92vw"
+        />
+        <h2 class="title">{work.data.title[lang]}</h2>
+      </a>
+      <p class="artist">{artistName(work, lang)}</p>
+      <p class="text t-small">{work.data.text[lang]}</p>
+      <p class="meta t-small">
+        {t(`category.${work.data.category}`)}
+        {work.data.origin && (
+          <>
+            <br />
+            {t(`origin.${work.data.origin}`)}
+          </>
+        )}
+        <br />
+        {work.data.priceOnRequest || !work.data.price
+          ? t('work.priceOnRequest')
+          : new Intl.NumberFormat(lang, {
+              style: 'currency',
+              currency: work.data.currency,
+            }).format(work.data.price)}
+      </p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .intro {
+    padding-block: var(--space-8) var(--space-12);
+    row-gap: var(--space-3);
+    align-items: end;
+  }
+
+  .intro h1 {
+    grid-column: 1 / -1;
+  }
+
+  .count {
+    grid-column: 1 / -1;
+    font-family: var(--font-display);
+  }
+
+  .lead {
+    grid-column: 1 / -1;
+  }
+
+  .works {
+    padding: 0;
+    padding-inline: var(--grid-margin);
+    list-style: none;
+    row-gap: var(--space-12);
+    align-items: start;
+  }
+
+  .work {
+    grid-column: 1 / -1;
+  }
+
+  .work-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .title {
+    margin-block-start: var(--space-2);
+    font-size: var(--step-body);
+    font-weight: var(--weight-display);
+    line-height: var(--leading-small);
+    letter-spacing: 0;
+  }
+
+  .artist {
+    font-weight: var(--weight-strong);
+  }
+
+  .text {
+    margin-block-start: var(--space-1);
+  }
+
+  .meta {
+    margin-block-start: var(--space-2);
+  }
+
+  @media (hover: hover) {
+    .work-link:hover .title {
+      color: var(--color-link);
+    }
+  }
+
+  @media (min-width: 600px) {
+    .work:nth-child(4n + 1) {
+      grid-column: 1 / span 5;
+    }
+
+    .work:nth-child(4n + 2) {
+      grid-column: 6 / span 3;
+      margin-block-start: var(--space-12);
+    }
+
+    .work:nth-child(4n + 3) {
+      grid-column: 1 / span 3;
+    }
+
+    .work:nth-child(4n + 4) {
+      grid-column: 4 / span 5;
+      margin-block-start: var(--space-8);
+    }
+
+    .lead {
+      grid-column: 1 / span 6;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .intro h1 {
+      grid-column: 1 / span 8;
+    }
+
+    .count {
+      grid-column: 9 / span 4;
+      grid-row: 1;
+      padding-block-end: 0.4em;
+    }
+
+    .lead {
+      grid-column: 1 / span 5;
+    }
+
+    .work:nth-child(n) {
+      margin-block-start: 0;
+    }
+
+    .work:nth-child(7n + 1) {
+      grid-column: 1 / span 6;
+    }
+
+    .work:nth-child(7n + 2) {
+      grid-column: 8 / span 4;
+      margin-block-start: var(--space-12);
+    }
+
+    .work:nth-child(7n + 3) {
+      grid-column: 1 / span 4;
+    }
+
+    .work:nth-child(7n + 4) {
+      grid-column: 5 / span 4;
+      margin-block-start: var(--space-8);
+    }
+
+    .work:nth-child(7n + 5) {
+      grid-column: 9 / span 4;
+    }
+
+    .work:nth-child(7n + 6) {
+      grid-column: 2 / span 4;
+    }
+
+    .work:nth-child(7n + 7) {
+      grid-column: 7 / span 6;
+      margin-block-start: var(--space-12);
+    }
+  }
+</style>

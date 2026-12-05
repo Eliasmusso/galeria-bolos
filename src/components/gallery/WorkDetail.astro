@@ -1,0 +1,239 @@
+---
+import { isTodo, site } from '../../data/site';
+import type { Lang } from '../../i18n/ui';
+import { localizedPath, useTranslations } from '../../i18n/utils';
+import { artistName, workPath, type Work } from '../../utils/works';
+import WorkImage from '../ui/WorkImage.astro';
+
+interface Props {
+  lang: Lang;
+  work: Work;
+  more: Work[];
+}
+
+const { lang, work, more } = Astro.props;
+const t = useTranslations(lang);
+const { data } = work;
+
+const price =
+  data.priceOnRequest || !data.price
+    ? t('work.priceOnRequest')
+    : new Intl.NumberFormat(lang, { style: 'currency', currency: data.currency }).format(
+        data.price,
+      );
+
+const dimensions = data.dimensions
+  ? [data.dimensions.w, data.dimensions.h, data.dimensions.d]
+      .filter((v) => v !== undefined)
+      .join(' × ') + ` ${data.dimensions.unit}`
+  : t('work.toBeConfirmed');
+
+const email = isTodo(site.contact.email) ? undefined : site.contact.email;
+const subject = encodeURIComponent(`${data.title[lang]} (${data.sku})`);
+---
+
+<article class="work grid">
+  <div class="media">
+    <WorkImage
+      work={work}
+      lang={lang}
+      sizes="(min-width: 1024px) 55vw, 92vw"
+      widths={[480, 720, 960, 1280, 1600]}
+      eager
+    />
+  </div>
+
+  <div class="body">
+    <h1 class="t-headline">{data.title[lang]}</h1>
+    <p class="artist">{artistName(work, lang)}</p>
+    <p class="text">{data.text[lang]}</p>
+
+    <dl class="facts t-small">
+      <div>
+        <dt>{t('work.category')}</dt>
+        <dd>{t(`category.${data.category}`)}</dd>
+      </div>
+      <div>
+        <dt>{t('work.origin')}</dt>
+        <dd>{data.origin ? t(`origin.${data.origin}`) : t('work.toBeConfirmed')}</dd>
+      </div>
+      <div>
+        <dt>{t('work.medium')}</dt>
+        <dd>{data.medium?.[lang] ?? t('work.toBeConfirmed')}</dd>
+      </div>
+      <div>
+        <dt>{t('work.dimensions')}</dt>
+        <dd>{dimensions}</dd>
+      </div>
+      <div>
+        <dt>{t('work.price')}</dt>
+        <dd>{price}</dd>
+      </div>
+      <div>
+        <dt>{t('work.inventory')}</dt>
+        <dd>{data.sku}</dd>
+      </div>
+    </dl>
+
+    {email ? (
+      <a class="inquire" href={`mailto:${email}?subject=${subject}`}>
+        {t('work.inquire')}
+      </a>
+    ) : (
+      <p class="t-small">{t('work.inquireLater')}</p>
+    )}
+    <p class="t-small shipping">{t('work.shipping')}</p>
+    <p class="t-small back">
+      <a href={localizedPath('gallery', lang)}>{t('work.back')}</a>
+    </p>
+  </div>
+</article>
+
+{more.length > 0 && (
+  <section class="more grid" aria-labelledby="more-title">
+    <h2 id="more-title" class="more-title">
+      {t('work.more')}
+    </h2>
+    <ul role="list">
+      {more.map((item) => (
+        <li>
+          <a href={workPath(item.id, lang)}>
+            <WorkImage
+              work={item}
+              lang={lang}
+              sizes="(min-width: 1024px) 22vw, 45vw"
+              transition={false}
+            />
+            <span class="more-name">{item.data.title[lang]}</span>
+            <span class="more-artist">{artistName(item, lang)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .work {
+    padding-block-start: var(--space-6);
+    row-gap: var(--space-6);
+    align-items: start;
+  }
+
+  .media,
+  .body {
+    grid-column: 1 / -1;
+  }
+
+  .artist {
+    margin-block-start: var(--space-1);
+    font-weight: var(--weight-strong);
+  }
+
+  .text {
+    margin-block-start: var(--space-3);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-3);
+    margin-block: var(--space-4);
+  }
+
+  dt {
+    font-weight: var(--weight-strong);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .inquire {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 48px;
+    padding-inline: var(--space-3);
+    background: var(--color-link);
+    color: var(--lime);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .inquire:hover {
+      background: var(--slate);
+    }
+  }
+
+  .shipping {
+    margin-block-start: var(--space-2);
+  }
+
+  .back {
+    margin-block-start: var(--space-4);
+  }
+
+  .more {
+    margin-block-start: var(--section-space);
+    row-gap: var(--space-4);
+  }
+
+  .more-title {
+    grid-column: 1 / -1;
+  }
+
+  .more ul {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--grid-gutter);
+    padding: 0;
+    list-style: none;
+    align-items: start;
+  }
+
+  .more a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .more-name {
+    display: block;
+    margin-block-start: var(--space-1);
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+  }
+
+  .more-artist {
+    display: block;
+    font-size: var(--step-small);
+  }
+
+  @media (min-width: 600px) {
+    .media {
+      grid-column: 1 / span 6;
+    }
+
+    .body {
+      grid-column: 1 / span 7;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .media {
+      grid-column: 1 / span 7;
+    }
+
+    .body {
+      grid-column: 9 / span 4;
+      position: sticky;
+      inset-block-start: var(--space-4);
+    }
+
+    .more ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

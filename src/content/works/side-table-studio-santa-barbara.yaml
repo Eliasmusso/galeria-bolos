@@ -1,0 +1,12 @@
+# TODO: dimensions, price
+order: 5
+sku: BOL-005
+featured: true
+title: { en: Side table, es: Mesa auxiliar }
+artist: studio-santa-barbara
+category: furniture
+ratio: 1/1
+medium: { en: Recycled tap-tap wood, es: Madera reciclada de tap-tap }
+text:
+  en: A one-of-a-kind side table built from recycled wood that once carried the painted signs of Haitian tap-taps.
+  es: Una mesa auxiliar única, hecha con madera reciclada que antes llevaba los letreros pintados de los tap-taps haitianos.

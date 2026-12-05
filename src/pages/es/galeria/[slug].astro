@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WorkDetail from '../../../components/gallery/WorkDetail.astro';
+import { workBreadcrumb, workStaticPaths } from '../../../utils/gallery';
+import type { Work } from '../../../utils/works';
+
+export const getStaticPaths = workStaticPaths;
+
+interface Props {
+  work: Work;
+  more: Work[];
+}
+
+const lang = 'es';
+const { work, more } = Astro.props;
+const siteUrl = Astro.site ?? new URL(Astro.url.origin);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${work.data.title[lang]}${work.artist ? `, ${work.artist.name}` : ''}`}
+  description={work.data.text[lang]}
+  image={work.image}
+  jsonLd={[workBreadcrumb(siteUrl, lang, work)]}
+>
+  <WorkDetail lang={lang} work={work} more={more} />
+</BaseLayout>

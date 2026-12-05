@@ -1,0 +1,9 @@
+# TODO: artist, real title, materials, price
+order: 12
+sku: BOL-012
+title: { en: Jewelry, es: Joyería }
+category: jewelry
+ratio: 1/1
+text:
+  en: Jewelry from the gallery shop. Maker and materials will be added with the photo.
+  es: Joyería de la tienda de la galería. El autor y los materiales se añadirán con la foto.

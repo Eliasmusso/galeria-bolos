@@ -1,0 +1,12 @@
+# TODO: real title, year, medium, dimensions, price
+order: 1
+sku: BOL-001
+featured: true
+title: { en: Naive painting, es: Pintura naïf }
+artist: gerard-fortune
+category: painting
+origin: Haiti
+ratio: 4/5
+text:
+  en: A naive painting by Gérard Fortuné from Haiti. Title, year and dimensions will be added with the photo.
+  es: Una pintura naïf de Gérard Fortuné, de Haití. El título, el año y las medidas se añadirán con la foto.

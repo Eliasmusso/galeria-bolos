@@ -1,0 +1,11 @@
+# TODO: dimensions, price
+order: 8
+sku: BOL-008
+title: { en: Tray, es: Bandeja }
+artist: studio-santa-barbara
+category: furniture
+ratio: 3/2
+medium: { en: Recycled tap-tap wood, es: Madera reciclada de tap-tap }
+text:
+  en: A tray made from recycled tap-tap wood, with the original paint left visible.
+  es: Una bandeja de madera reciclada de tap-tap, con la pintura original a la vista.

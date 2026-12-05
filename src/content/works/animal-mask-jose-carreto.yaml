@@ -1,0 +1,11 @@
+# TODO: real title, dimensions, price
+order: 4
+sku: BOL-004
+title: { en: Animal mask, es: Máscara de animal }
+artist: jose-carreto
+category: papier-mache
+ratio: 1/1
+medium: { en: Papier-mâché, es: Papel maché }
+text:
+  en: A papier-mâché animal mask by José Carreto.
+  es: Una máscara de animal en papel maché de José Carreto.

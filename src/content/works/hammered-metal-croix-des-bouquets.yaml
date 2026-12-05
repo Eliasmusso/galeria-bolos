@@ -1,0 +1,11 @@
+# TODO: artist, real title, dimensions, price
+order: 6
+sku: BOL-006
+title: { en: Hammered metal art, es: Arte en metal martillado }
+category: metal-art
+origin: Haiti
+ratio: 1/1
+medium: { en: Hammered metal, es: Metal martillado }
+text:
+  en: Hammered metal art from Croix-des-Bouquets in Haiti. The maker will be named with the photo.
+  es: Arte en metal martillado de Croix-des-Bouquets, Haití. El nombre del artesano se añadirá con la foto.

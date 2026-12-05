@@ -1,0 +1,11 @@
+# TODO: dimensions, price
+order: 11
+sku: BOL-011
+title: { en: Wooden cross, es: Cruz de madera }
+artist: studio-santa-barbara
+category: sculpture
+ratio: 2/3
+medium: { en: Recycled wood, es: Madera reciclada }
+text:
+  en: A wooden cross in the style of Studio Santa Barbara.
+  es: Una cruz de madera al estilo del Studio Santa Barbara.

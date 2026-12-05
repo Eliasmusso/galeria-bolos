@@ -1,0 +1,12 @@
+# TODO: real title, year, medium, dimensions, price
+order: 2
+sku: BOL-002
+featured: true
+title: { en: Painting, es: Pintura }
+artist: adalberto-noble
+category: painting
+origin: Dominican Republic
+ratio: 3/4
+text:
+  en: A painting by the Dominican artist Adalberto Noble. Title, year and dimensions will be added with the photo.
+  es: Una pintura del artista dominicano Adalberto Noble. El título, el año y las medidas se añadirán con la foto.

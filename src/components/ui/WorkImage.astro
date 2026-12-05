@@ -1,0 +1,112 @@
+---
+import { Picture } from 'astro:assets';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import type { Work } from '../../utils/works';
+
+interface Props {
+  work: Work;
+  lang: Lang;
+  sizes: string;
+  widths?: number[];
+  eager?: boolean;
+  transition?: boolean;
+  class?: string;
+}
+
+const {
+  work,
+  lang,
+  sizes,
+  widths = [320, 480, 720, 960, 1280],
+  eager = false,
+  transition = true,
+  class: className,
+} = Astro.props;
+
+const t = useTranslations(lang);
+const ratio = work.image
+  ? `${work.image.width} / ${work.image.height}`
+  : work.data.ratio.replace('/', ' / ');
+
+const tones: Record<string, string> = {
+  painting: 'cobalt',
+  'papier-mache': 'ochre',
+  furniture: 'palm',
+  'wood-fish': 'palm',
+};
+const tone = tones[work.data.category] ?? 'slate';
+const alt = work.data.alt?.[lang] ?? `${work.data.title[lang]}, ${work.artist?.name ?? ''}`.trim();
+---
+
+<div
+  class:list={['work-frame', className, !work.image && `is-placeholder tone-${tone}`]}
+  style={`--ratio: ${ratio}`}
+  transition:name={transition ? `work-${work.id}` : undefined}
+>
+  {work.image ? (
+    <Picture
+      src={work.image}
+      formats={['avif', 'webp']}
+      widths={widths.filter((w) => w <= work.image!.width)}
+      sizes={sizes}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+    />
+  ) : (
+    <span class="pending" aria-hidden="true">
+      {t('work.photoPending')}
+    </span>
+  )}
+</div>
+
+<style>
+  .work-frame {
+    position: relative;
+    aspect-ratio: var(--ratio);
+    inline-size: 100%;
+    overflow: hidden;
+  }
+
+  .work-frame :global(img) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* Cement-tile motif as a stand-in until the photo arrives */
+  .is-placeholder {
+    --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23f3f4f1' fill-opacity='.16'%3E%3Cpath d='M0 0h10A10 10 0 0 1 0 10z'/%3E%3Cpath d='M40 0v10A10 10 0 0 1 30 0z'/%3E%3Cpath d='M0 40V30a10 10 0 0 1 10 10z'/%3E%3Cpath d='M40 40H30a10 10 0 0 1 10-10z'/%3E%3Cpath d='M20 9l11 11-11 11L9 20z'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: var(--tile);
+    background-size: clamp(32px, 4vw, 56px);
+    color: var(--lime);
+  }
+
+  .tone-cobalt {
+    background-color: var(--cobalt);
+  }
+
+  .tone-palm {
+    background-color: var(--palm);
+  }
+
+  .tone-slate {
+    background-color: var(--slate);
+  }
+
+  .tone-ochre {
+    --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%231e2428' fill-opacity='.14'%3E%3Cpath d='M0 0h10A10 10 0 0 1 0 10z'/%3E%3Cpath d='M40 0v10A10 10 0 0 1 30 0z'/%3E%3Cpath d='M0 40V30a10 10 0 0 1 10 10z'/%3E%3Cpath d='M40 40H30a10 10 0 0 1 10-10z'/%3E%3Cpath d='M20 9l11 11-11 11L9 20z'/%3E%3C/g%3E%3C/svg%3E");
+    background-color: var(--ochre);
+    color: var(--slate);
+  }
+
+  .pending {
+    position: absolute;
+    inset-inline-start: var(--space-1);
+    inset-block-end: var(--space-1);
+    font-size: var(--step-small);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-small);
+  }
+</style>

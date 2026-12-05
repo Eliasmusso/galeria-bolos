@@ -1,0 +1,12 @@
+# TODO: dimensions, price
+order: 3
+sku: BOL-003
+featured: true
+title: { en: Wooden fish, es: Pez de madera }
+artist: studio-santa-barbara
+category: wood-fish
+ratio: 4/3
+medium: { en: Recycled tap-tap wood, es: Madera reciclada de tap-tap }
+text:
+  en: Cut from the painted signboards of Haitian tap-tap taxis. The fish are the most popular pieces of Studio Santa Barbara.
+  es: Recortado de los letreros pintados de los taxis tap-tap haitianos. Los peces son las piezas más buscadas del Studio Santa Barbara.

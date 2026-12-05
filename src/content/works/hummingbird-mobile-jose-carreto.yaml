@@ -1,0 +1,11 @@
+# TODO: dimensions, price
+order: 9
+sku: BOL-009
+title: { en: Hummingbird mobile, es: Móvil de colibríes }
+artist: jose-carreto
+category: papier-mache
+ratio: 3/4
+medium: { en: Papier-mâché, es: Papel maché }
+text:
+  en: A hanging mobile of papier-mâché hummingbirds by José Carreto.
+  es: Un móvil colgante de colibríes en papel maché de José Carreto.
