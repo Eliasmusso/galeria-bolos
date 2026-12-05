@@ -56,10 +56,8 @@ const slots = altKeys.map((altKey, index) => {
               class="poster"
               src={slot.poster}
               formats={['avif', 'webp']}
-              widths={slot.n === 1 ? [480, 720, 960, 1280] : [320, 480, 720]}
-              sizes={
-                slot.n === 1 ? '(min-width: 1024px) 50vw, 92vw' : '(min-width: 1024px) 25vw, 46vw'
-              }
+              widths={[320, 480, 720, 960]}
+              sizes="(min-width: 1024px) 20vw, (min-width: 600px) 26vw, 48vw"
               alt=""
               loading={slot.n === 1 ? 'eager' : 'lazy'}
               fetchpriority={slot.n === 1 ? 'high' : 'auto'}
@@ -146,22 +144,33 @@ const slots = altKeys.map((altKey, index) => {
     max-inline-size: 12ch;
   }
 
-  /* The large model on top, two smaller ones side by side beneath it. */
+  /* Three equal stages placed freely; --m is the side of each square stage. */
   .models {
+    --m: min(48vw, 15rem);
+    position: relative;
     grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: clamp(14rem, 36svh, 22rem) clamp(8rem, 18svh, 12rem);
-    gap: var(--space-2);
+    block-size: calc(var(--m) * 2);
   }
 
   .stage {
-    position: relative;
-    min-inline-size: 0;
+    position: absolute;
+    inline-size: var(--m);
+    block-size: var(--m);
   }
 
   .slot-1 {
-    grid-column: 1 / -1;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+  }
+
+  .slot-2 {
+    inset-block-start: calc(var(--m) * 0.35);
+    inset-inline-end: 0;
+  }
+
+  .slot-3 {
+    inset-block-start: var(--m);
+    inset-inline-start: 8%;
   }
 
   .stage :global(img) {
@@ -243,9 +252,9 @@ const slots = altKeys.map((altKey, index) => {
     }
 
     .models {
+      --m: clamp(10rem, 26vw, 14rem);
       grid-column: 4 / -1;
       grid-row: 2;
-      grid-template-rows: clamp(16rem, 34svh, 22rem) clamp(10rem, 20svh, 13rem);
     }
 
     .intro {
@@ -269,12 +278,24 @@ const slots = altKeys.map((altKey, index) => {
     }
 
     .models {
+      --m: min(24vw, calc((100svh - 7rem) / 2.1), 22rem);
       grid-column: 7 / -1;
       grid-row: 1 / span 2;
       align-self: center;
-      grid-template-rows:
-        clamp(15rem, calc(58svh - 6rem), 26rem)
-        clamp(10rem, calc(36svh - 4rem), 16rem);
+      block-size: calc(var(--m) * 2.1);
+    }
+
+    .slot-1 {
+      inset-inline-start: 4%;
+    }
+
+    .slot-2 {
+      inset-block-start: calc(var(--m) * 0.55);
+    }
+
+    .slot-3 {
+      inset-block-start: calc(var(--m) * 1.1);
+      inset-inline-start: 14%;
     }
 
     .intro {
