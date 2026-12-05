@@ -204,9 +204,11 @@ export async function mountHeroModel(stage: HTMLElement, src: string): Promise<H
     if (!width || !height) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    const fitHeight = radius / Math.tan(MathUtils.degToRad(camera.fov / 2));
-    const fitWidth = fitHeight / camera.aspect;
-    camera.position.z = Math.max(fitHeight, fitWidth) * 1.12;
+    // Fit the real silhouette; width includes depth because the model turns a little.
+    const tan = Math.tan(MathUtils.degToRad(camera.fov / 2));
+    const fitHeight = size.y / 2 / tan;
+    const fitWidth = Math.max(size.x, size.z) / 2 / (tan * camera.aspect);
+    camera.position.z = Math.max(fitHeight, fitWidth) * 1.12 + size.z / 2;
     camera.updateProjectionMatrix();
   }
 

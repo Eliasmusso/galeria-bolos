@@ -34,8 +34,8 @@ export const ui = {
       'Three-dimensional papier-mâché devil mask with red and white striped horns, green wings and long blue fabric',
     'home.model.2.alt':
       'Three-dimensional painted sculpture of a banana tree on a pedestal: green leaves with red and yellow marks, a bunch of yellow bananas and a red blossom on a dark trunk',
-    // TODO: describe the third 3D model once it is delivered
-    'home.model.3.alt': 'Three-dimensional model of a work from the gallery',
+    'home.model.3.alt':
+      'Three-dimensional collage fish: a flat pink body with a yellow dorsal fin and a blue-grey tail, red and orange fins hung on wire rings, a metal gear as the eye and a hinge with a blue patch on its side',
     'home.model.pending': '3D model follows',
     'garden.title': 'Step into the garden',
     'garden.text':
@@ -103,8 +103,8 @@ export const ui = {
       'Máscara de diablo de papel maché en tres dimensiones, con cuernos a rayas rojas y blancas, alas verdes y una larga tela azul',
     'home.model.2.alt':
       'Escultura pintada de un banano sobre un pedestal, en tres dimensiones: hojas verdes con marcas rojas y amarillas, un racimo de guineos amarillos y una flor roja sobre un tronco oscuro',
-    // TODO: describir el tercer modelo 3D cuando llegue
-    'home.model.3.alt': 'Modelo tridimensional de una obra de la galería',
+    'home.model.3.alt':
+      'Pez de collage en tres dimensiones: un cuerpo plano rosado con aleta dorsal amarilla y cola gris azulada, aletas roja y naranja colgadas de anillos de alambre, un engranaje de metal como ojo y una bisagra con un parche azul en el costado',
     'home.model.pending': 'Modelo 3D en camino',
     'garden.title': 'Entra al jardín',
     'garden.text':
