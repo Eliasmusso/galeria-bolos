@@ -45,6 +45,11 @@ src/styles/                tokens.css, global.css
 src/utils/seo.ts           JSON-LD builders
 ```
 
+## Adding content files
+
+- **Work photos:** `src/assets/images/works/<work-id>.jpg` (the id is the YAML file name in `src/content/works/`). Placeholders disappear automatically.
+- **Hero 3D model:** `src/assets/models/hero.glb` plus a still `src/assets/models/hero-poster.webp`. The model faces +Z; nodes named `Head` and `Eyes` turn on their own, otherwise the whole model turns. Without a model the entrance photo is shown. three.js is loaded lazily only when a model exists.
+
 ## TODO convention
 
 Facts that are not confirmed (address, opening hours, phone, email, WhatsApp, social links, surnames, prices, bios) are written as `TODO: …` and are never guessed. Structured data skips TODO values automatically. List all open items with:

@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
 import { site } from '../../data/site';
 import type { Lang } from '../../i18n/ui';
@@ -11,6 +12,23 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+/*
+  The hero shows the 3D model from src/assets/models/hero.glb once it exists.
+  hero-poster.{webp,png,jpg} is the still shown before WebGL loads and where 3D is skipped.
+  Without a model the entrance photo stays in its arch.
+*/
+const models = import.meta.glob<string>('../../assets/models/hero.glb', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+});
+const posters = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/models/hero-poster.{webp,png,jpg}',
+  { eager: true },
+);
+const modelUrl = Object.values(models)[0];
+const poster = Object.values(posters)[0]?.default;
 ---
 
 <section class="hero grid" aria-labelledby="hero-title">
@@ -18,24 +36,94 @@ const t = useTranslations(lang);
     {site.claim}
   </h1>
 
-  <figure class="arch">
-    <div class="field" aria-hidden="true"></div>
-    <Picture
-      src={entrance}
-      formats={['avif', 'webp']}
-      widths={[480, 720, 960, 1280, 1600]}
-      sizes="(min-width: 1024px) 42vw, (min-width: 600px) 66vw, 92vw"
-      alt={t('home.image.alt')}
-      loading="eager"
-      fetchpriority="high"
-    />
-  </figure>
+  {modelUrl ? (
+    <figure
+      class="stage is-model"
+      data-model-stage
+      data-model-src={modelUrl}
+      role="img"
+      aria-label={t('home.model.alt')}
+    >
+      <div class="field" aria-hidden="true" />
+      {poster && (
+        <Picture
+          class="poster"
+          src={poster}
+          formats={['avif', 'webp']}
+          widths={[480, 720, 960, 1280]}
+          sizes="(min-width: 1024px) 42vw, (min-width: 600px) 66vw, 92vw"
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+        />
+      )}
+    </figure>
+  ) : (
+    <figure class="stage is-arch">
+      <div class="field" aria-hidden="true" />
+      <Picture
+        src={entrance}
+        formats={['avif', 'webp']}
+        widths={[480, 720, 960, 1280, 1600]}
+        sizes="(min-width: 1024px) 42vw, (min-width: 600px) 66vw, 92vw"
+        alt={t('home.image.alt')}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+  )}
 
   <div class="intro">
     <p class="lead">{t('home.intro')}</p>
     <p class="place t-small">{t('footer.location')}</p>
   </div>
 </section>
+
+<script>
+  import type { HeroModel } from './hero-model';
+
+  let mounted: HeroModel | undefined;
+
+  function canRender3d(): boolean {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection;
+    if (connection?.saveData) return false;
+    if ((navigator.hardwareConcurrency ?? 4) < 4) return false;
+    const probe = document.createElement('canvas');
+    return Boolean(probe.getContext('webgl2') ?? probe.getContext('webgl'));
+  }
+
+  function whenIdle(callback: () => void) {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(callback, { timeout: 1500 });
+    else setTimeout(callback, 300);
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    const stage = document.querySelector<HTMLElement>('[data-model-stage]');
+    const src = stage?.dataset.modelSrc;
+    if (!stage || !src || !canRender3d()) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      whenIdle(async () => {
+        try {
+          const { mountHeroModel } = await import('./hero-model');
+          if (!stage.isConnected) return;
+          mounted = await mountHeroModel(stage, src);
+        } catch (error) {
+          console.warn('3D model could not be loaded, keeping the still image.', error);
+        }
+      });
+    });
+    observer.observe(stage);
+  });
+
+  document.addEventListener('astro:before-swap', () => {
+    mounted?.destroy();
+    mounted = undefined;
+  });
+</script>
 
 <style>
   .hero {
@@ -49,19 +137,45 @@ const t = useTranslations(lang);
     max-inline-size: 12ch;
   }
 
-  .arch {
+  .stage {
     position: relative;
     grid-column: 1 / -1;
+    aspect-ratio: 3 / 4;
     isolation: isolate;
   }
 
-  .arch :global(img) {
+  .stage :global(img) {
     inline-size: 100%;
-    aspect-ratio: 3 / 4;
+    block-size: 100%;
     object-fit: cover;
     object-position: 50% 40%;
+  }
+
+  .is-arch :global(img) {
     /* Semicircular arch on a 3:4 frame: vertical radius = half width / height = 37.5% */
     border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0;
+  }
+
+  .is-model :global(.poster) {
+    object-fit: contain;
+    transition: opacity var(--duration-medium) var(--ease-out);
+  }
+
+  .is-model :global(.model-canvas) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    transition: opacity var(--duration-medium) var(--ease-out);
+  }
+
+  .is-model:global(.is-live) :global(.model-canvas) {
+    opacity: 1;
+  }
+
+  .is-model:global(.is-live) :global(.poster) {
+    opacity: 0;
   }
 
   .field {
@@ -85,7 +199,7 @@ const t = useTranslations(lang);
   }
 
   @media (min-width: 600px) {
-    .arch {
+    .stage {
       grid-column: 3 / span 5;
     }
 
@@ -105,7 +219,7 @@ const t = useTranslations(lang);
       max-inline-size: none;
     }
 
-    .arch {
+    .stage {
       grid-column: 7 / span 5;
       grid-row: 2;
       margin-block-start: var(--space-6);
