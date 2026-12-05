@@ -87,7 +87,7 @@ dd {
 }
 
 p + p {
-  margin-block-start: var(--space-3);
+  margin-block-start: var(--space-2);
 }
 
 small,

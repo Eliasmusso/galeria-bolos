@@ -110,7 +110,7 @@ src/
 - **Weißraum:** Section-Abstände fluid, z. B. `clamp(6rem, 14vw, 14rem)`. Bilder dürfen allein stehen.
 - **Typografie:**
   - Display: *Bricolage Grotesque* (variabel), schwere Schnitte 700–800, sehr groß (bis 9–11vw), eng, Satzschreibung. Kein kursives oder farbiges Akzentwort.
-  - Text/UI: *Hanken Grotesk* (variabel), 18–20px, Zeilenhöhe 1.6, max. 65ch.
+  - Text/UI: *Hanken Grotesk* (variabel), 16–18px, Zeilenhöhe 1.45, max. 56ch (wie das Intro der Startseite).
   - Höchstens vier Schriftgrößen pro Seite (Display, Headline, Body, Small).
   - Editoriale Details: zweizeilige Captions (Künstler, darunter Titel, Material, Jahr und Herkunft als Satz), Pull-Quotes. Keine Abschnittsnummern, keine Versal-Labels, keine Drop Caps.
 - **Farbe:** fünf Farben mit festen Rollen, die Kunst bringt die übrige Farbe.
@@ -349,7 +349,7 @@ Prinzipien des International Typographic Style:
 
 ### 14.2 Lesbarkeit der Fließtexte
 
-- **Hanken Grotesk**, Schnitt 400, 18–20px per `clamp()`, Zeilenhöhe 1.6, Zeilenlänge max. 65ch.
+- **Hanken Grotesk**, Schnitt 400, 16–18px per `clamp()`, Zeilenhöhe 1.45, Zeilenlänge max. 56ch.
 - Schiefer `#1E2428` auf Kalkweiß `#F3F4F1` (Kontrast über 13:1).
 - Absätze mit Abstand statt Einzug, `text-wrap: pretty`.
 

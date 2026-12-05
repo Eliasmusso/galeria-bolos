@@ -34,13 +34,13 @@
   /* Type scale: four steps only */
   --step-display: clamp(3.25rem, 1rem + 9.5vw, 11rem);
   --step-headline: clamp(1.875rem, 1.2rem + 2.6vw, 3.75rem);
-  --step-body: clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem);
-  --step-small: 0.9375rem;
+  --step-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --step-small: 0.875rem;
 
   --leading-display: 0.9;
   --leading-headline: 1.05;
-  --leading-body: 1.6;
-  --leading-small: 1.5;
+  --leading-body: 1.45;
+  --leading-small: 1.4;
 
   --tracking-display: -0.035em;
   --tracking-headline: -0.02em;
@@ -50,7 +50,7 @@
   --weight-body: 400;
   --weight-strong: 600;
 
-  --measure: 65ch;
+  --measure: 56ch;
 
   /* Baseline and spacing, all multiples of 8px */
   --baseline: 8px;
