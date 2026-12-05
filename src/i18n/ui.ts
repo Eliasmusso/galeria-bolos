@@ -32,6 +32,11 @@ export const ui = {
       'Entrance of Galería Bolós in the Zona Colonial: a whitewashed wall hung with colourful cubist paintings on both sides of the doorway, a pebble and brick floor in front.',
     'home.model.alt':
       'Three-dimensional papier-mâché devil mask with red and white striped horns, green wings and long blue fabric',
+    'garden.title': 'Step into the garden',
+    'garden.text':
+      'Inside the villa lies a lush garden: ferns, hanging terracotta pots on the whitewashed wall and white iron chairs on a floor of pebbles and brick.',
+    'garden.image.alt':
+      'Inner garden of Galería Bolós: ferns and potted plants hang on a white wall under a bamboo pergola, three white cast-iron chairs stand around a small table on a pebble and brick floor.',
     'footer.location': 'Zona Colonial, Santo Domingo, Dominican Republic',
     'footer.shipping': 'We ship worldwide',
     'footer.hours': 'Opening hours',
@@ -90,6 +95,11 @@ export const ui = {
       'Entrada de la Galería Bolós en la Zona Colonial: una pared encalada con coloridas pinturas cubistas a ambos lados de la puerta y un suelo de guijarros y ladrillo delante.',
     'home.model.alt':
       'Máscara de diablo de papel maché en tres dimensiones, con cuernos a rayas rojas y blancas, alas verdes y una larga tela azul',
+    'garden.title': 'Entra al jardín',
+    'garden.text':
+      'Dentro de la villa hay un jardín frondoso: helechos, macetas de barro colgadas en la pared encalada y sillas blancas de hierro sobre un suelo de piedras y ladrillo.',
+    'garden.image.alt':
+      'Jardín interior de Galería Bolós: helechos y plantas en macetas cuelgan de una pared blanca bajo una pérgola de bambú, tres sillas blancas de hierro fundido rodean una mesita sobre un suelo de piedras y ladrillo.',
     'footer.location': 'Zona Colonial, Santo Domingo, República Dominicana',
     'footer.shipping': 'Enviamos a todo el mundo',
     'footer.hours': 'Horario',

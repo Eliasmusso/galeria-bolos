@@ -1,0 +1,140 @@
+---
+import { Picture } from 'astro:assets';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import garden from '../../assets/images/space/galeria-bolos-courtyard-garden.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const words = t('garden.title').split(' ');
+---
+
+<section class="garden" aria-labelledby="garden-title">
+  <div class="backdrop">
+    <Picture
+      src={garden}
+      formats={['avif', 'webp']}
+      widths={[640, 960, 1280, 1600, 2000, 2400]}
+      sizes="100vw"
+      alt={t('garden.image.alt')}
+      loading="lazy"
+    />
+  </div>
+
+  <div class="overlay grid">
+    <h2 id="garden-title" class="words">
+      {
+        words.map((word, index) => (
+          <>
+            <span class="word">{word}</span>
+            {index < words.length - 1 && ' '}
+          </>
+        ))
+      }
+    </h2>
+    <p class="text">{t('garden.text')}</p>
+  </div>
+</section>
+
+<style>
+  .garden {
+    position: relative;
+    margin-block-start: var(--space-6);
+    color: var(--lime);
+  }
+
+  /* The photo stays put for the height of the section while the words scroll over it. */
+  .backdrop {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100svh;
+    overflow: hidden;
+  }
+
+  .backdrop :global(picture) {
+    display: block;
+    block-size: 100%;
+  }
+
+  .backdrop :global(img) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 50% 72%;
+  }
+
+  .backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgb(30 36 40 / 0.28),
+      rgb(30 36 40 / 0.42) 55%,
+      rgb(30 36 40 / 0.6)
+    );
+  }
+
+  .overlay {
+    position: relative;
+    margin-block-start: -100svh;
+    padding-block: 70svh 30svh;
+  }
+
+  .words {
+    grid-column: 1 / -1;
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 1.5rem + 15vw, 15rem);
+    font-weight: 600;
+    font-stretch: 92%;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    color: inherit;
+  }
+
+  .word {
+    display: block;
+  }
+
+  .word:nth-child(even) {
+    padding-inline-start: 18%;
+  }
+
+  .text {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-block-start: 45svh;
+    padding: var(--space-3);
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+    font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
+    line-height: 1.3;
+    max-inline-size: 26ch;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 600px) {
+    .text {
+      grid-column: 3 / -1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .words {
+      grid-column: 1 / span 10;
+    }
+
+    .word:nth-child(even) {
+      padding-inline-start: 24%;
+    }
+
+    .text {
+      grid-column: 7 / span 6;
+      padding: var(--space-4);
+    }
+  }
+</style>
