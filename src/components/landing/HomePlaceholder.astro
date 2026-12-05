@@ -57,7 +57,7 @@ const slots = altKeys.map((altKey, index) => {
               src={slot.poster}
               formats={['avif', 'webp']}
               widths={[320, 480, 720, 960]}
-              sizes="(min-width: 1024px) 20vw, (min-width: 600px) 26vw, 48vw"
+              sizes="(min-width: 1024px) 38vw, (min-width: 600px) 46vw, 72vw"
               alt=""
               loading={slot.n === 1 ? 'eager' : 'lazy'}
               fetchpriority={slot.n === 1 ? 'high' : 'auto'}
@@ -133,8 +133,14 @@ const slots = altKeys.map((altKey, index) => {
 
 <style>
   .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    align-content: space-between;
     padding-block: var(--space-4) var(--space-6);
     row-gap: var(--space-3);
+    /* Side of each square model stage. */
+    --m: min(62vw, 22rem);
   }
 
   .claim {
@@ -144,12 +150,12 @@ const slots = altKeys.map((altKey, index) => {
     max-inline-size: 12ch;
   }
 
-  /* Three equal stages placed freely; --m is the side of each square stage. */
+  /* The models sit behind the text and may run off the edges of the hero. */
   .models {
-    --m: min(48vw, 15rem);
-    position: relative;
-    grid-column: 1 / -1;
-    block-size: calc(var(--m) * 2);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
   }
 
   .stage {
@@ -159,18 +165,18 @@ const slots = altKeys.map((altKey, index) => {
   }
 
   .slot-1 {
-    inset-block-start: 0;
-    inset-inline-start: 0;
+    inset-block-start: 5rem;
+    inset-inline-end: -8vw;
   }
 
   .slot-2 {
-    inset-block-start: calc(var(--m) * 0.35);
-    inset-inline-end: 0;
+    inset-block-start: calc(var(--m) * 0.62 + 5rem);
+    inset-inline-start: -10vw;
   }
 
   .slot-3 {
-    inset-block-start: var(--m);
-    inset-inline-start: 8%;
+    inset-block-start: calc(var(--m) * 1.08 + 5rem);
+    inset-inline-end: -12vw;
   }
 
   .stage :global(img) {
@@ -218,6 +224,9 @@ const slots = altKeys.map((altKey, index) => {
 
   .intro {
     grid-column: 1 / -1;
+    align-self: end;
+    /* On narrow screens the models need the room between slogan and intro. */
+    margin-block-start: calc(var(--m) * 1.85 - 2rem);
   }
 
   .lead {
@@ -248,61 +257,64 @@ const slots = altKeys.map((altKey, index) => {
 
   @media (min-width: 600px) {
     .hero {
-      align-items: end;
-    }
-
-    .models {
-      --m: clamp(10rem, 26vw, 14rem);
-      grid-column: 4 / -1;
-      grid-row: 2;
+      --m: min(46vw, 28rem);
+      min-block-size: calc(var(--m) * 1.9 + 4rem);
     }
 
     .intro {
-      grid-column: 1 / span 3;
-      grid-row: 2;
+      grid-column: 1 / span 4;
+      margin-block-start: 0;
+    }
+
+    .slot-1 {
+      inset-block-start: 4rem;
+      inset-inline-end: -6vw;
+    }
+
+    .slot-2 {
+      inset-block-start: calc(var(--m) * 0.55 + 3rem);
+      inset-inline-start: 26%;
+    }
+
+    .slot-3 {
+      inset-block-start: calc(var(--m) * 0.95 + 3rem);
+      inset-inline-end: -4vw;
     }
   }
 
   @media (min-width: 1024px) {
     .hero {
-      grid-template-rows: 1fr 1fr;
-      row-gap: 0;
-      padding-block: var(--space-4) var(--space-6);
+      --m: min(38vw, calc(100svh - 9rem), 40rem);
+      grid-template-rows: 1fr auto;
+      min-block-size: min(calc(100svh - 5rem), 60rem);
     }
 
     .claim {
-      grid-column: 1 / span 6;
-      grid-row: 1;
-      align-self: end;
-      max-inline-size: none;
-    }
-
-    .models {
-      --m: min(24vw, calc((100svh - 7rem) / 2.1), 22rem);
-      grid-column: 7 / -1;
-      grid-row: 1 / span 2;
+      grid-column: 1 / span 7;
       align-self: center;
-      block-size: calc(var(--m) * 2.1);
-    }
-
-    .slot-1 {
-      inset-inline-start: 4%;
-    }
-
-    .slot-2 {
-      inset-block-start: calc(var(--m) * 0.55);
-    }
-
-    .slot-3 {
-      inset-block-start: calc(var(--m) * 1.1);
-      inset-inline-start: 14%;
+      max-inline-size: none;
     }
 
     .intro {
       grid-column: 1 / span 5;
-      grid-row: 2;
-      align-self: start;
-      margin-block-start: var(--space-4);
+    }
+
+    .slot-1 {
+      inset-block-start: -4%;
+      inset-inline-end: 20%;
+    }
+
+    .slot-2 {
+      inset-block-start: 12%;
+      inset-inline-start: auto;
+      inset-inline-end: -6%;
+    }
+
+    .slot-3 {
+      inset-block-start: auto;
+      inset-block-end: -16%;
+      inset-inline-start: 40%;
+      inset-inline-end: auto;
     }
   }
 </style>
