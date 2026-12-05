@@ -32,8 +32,9 @@ export const ui = {
       'Entrance of Galería Bolós in the Zona Colonial: a whitewashed wall hung with colourful cubist paintings on both sides of the doorway, a pebble and brick floor in front.',
     'home.model.1.alt':
       'Three-dimensional papier-mâché devil mask with red and white striped horns, green wings and long blue fabric',
-    // TODO: describe the second and third 3D model once they are delivered
-    'home.model.2.alt': 'Three-dimensional model of a work from the gallery',
+    'home.model.2.alt':
+      'Three-dimensional painted sculpture of a banana tree on a pedestal: green leaves with red and yellow marks, a bunch of yellow bananas and a red blossom on a dark trunk',
+    // TODO: describe the third 3D model once it is delivered
     'home.model.3.alt': 'Three-dimensional model of a work from the gallery',
     'home.model.pending': '3D model follows',
     'garden.title': 'Step into the garden',
@@ -99,8 +100,9 @@ export const ui = {
       'Entrada de la Galería Bolós en la Zona Colonial: una pared encalada con coloridas pinturas cubistas a ambos lados de la puerta y un suelo de guijarros y ladrillo delante.',
     'home.model.1.alt':
       'Máscara de diablo de papel maché en tres dimensiones, con cuernos a rayas rojas y blancas, alas verdes y una larga tela azul',
-    // TODO: describir el segundo y el tercer modelo 3D cuando lleguen
-    'home.model.2.alt': 'Modelo tridimensional de una obra de la galería',
+    'home.model.2.alt':
+      'Escultura pintada de un banano sobre un pedestal, en tres dimensiones: hojas verdes con marcas rojas y amarillas, un racimo de guineos amarillos y una flor roja sobre un tronco oscuro',
+    // TODO: describir el tercer modelo 3D cuando llegue
     'home.model.3.alt': 'Modelo tridimensional de una obra de la galería',
     'home.model.pending': 'Modelo 3D en camino',
     'garden.title': 'Entra al jardín',
