@@ -30,8 +30,8 @@ export const ui = {
       'A gallery for contemporary art, a furniture studio and a craft shop under one roof. Works from Haiti and the Dominican Republic meet here, in a colonial villa from the early 1900s.',
     'home.image.alt':
       'Entrance of Galería Bolós in the Zona Colonial: a whitewashed wall hung with colourful cubist paintings on both sides of the doorway, a pebble and brick floor in front.',
-    // TODO: describe what the 3D model shows once it is delivered
-    'home.model.alt': 'Three-dimensional model of a work from the gallery',
+    'home.model.alt':
+      'Three-dimensional papier-mâché devil mask with red and white striped horns, green wings and long blue fabric',
     'footer.location': 'Zona Colonial, Santo Domingo, Dominican Republic',
     'footer.shipping': 'We ship worldwide',
     'footer.hours': 'Opening hours',
@@ -88,8 +88,8 @@ export const ui = {
       'Una galería de arte contemporáneo, un estudio de muebles y una tienda de artesanía bajo un mismo techo. Aquí se encuentran obras de Haití y de la República Dominicana, en una villa colonial de principios del siglo XX.',
     'home.image.alt':
       'Entrada de la Galería Bolós en la Zona Colonial: una pared encalada con coloridas pinturas cubistas a ambos lados de la puerta y un suelo de guijarros y ladrillo delante.',
-    // TODO: describir qué muestra el modelo 3D cuando esté disponible
-    'home.model.alt': 'Modelo tridimensional de una obra de la galería',
+    'home.model.alt':
+      'Máscara de diablo de papel maché en tres dimensiones, con cuernos a rayas rojas y blancas, alas verdes y una larga tela azul',
     'footer.location': 'Zona Colonial, Santo Domingo, República Dominicana',
     'footer.shipping': 'Enviamos a todo el mundo',
     'footer.hours': 'Horario',
