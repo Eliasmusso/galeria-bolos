@@ -4,7 +4,6 @@ import { Picture } from 'astro:assets';
 import { site } from '../../data/site';
 import type { Lang } from '../../i18n/ui';
 import { useTranslations } from '../../i18n/utils';
-import entrance from '../../assets/images/space/galeria-bolos-entrance-zona-colonial.jpg';
 
 interface Props {
   lang: Lang;
@@ -14,21 +13,27 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 /*
-  The hero shows the 3D model from src/assets/models/hero.glb once it exists.
-  hero-poster.{webp,png,jpg} is the still shown before WebGL loads and where 3D is skipped.
-  Without a model the entrance photo stays in its arch.
+  Three model slots: src/assets/models/hero-{1,2,3}.glb.
+  hero-{n}-poster.{webp,png,jpg} is the still shown before WebGL loads and where 3D is skipped.
+  A slot without a model shows a quiet placeholder.
 */
-const models = import.meta.glob<string>('../../assets/models/hero.glb', {
+const models = import.meta.glob<string>('../../assets/models/hero-[123].glb', {
   query: '?url',
   import: 'default',
   eager: true,
 });
 const posters = import.meta.glob<{ default: ImageMetadata }>(
-  '../../assets/models/hero-poster.{webp,png,jpg}',
+  '../../assets/models/hero-[123]-poster.{webp,png,jpg}',
   { eager: true },
 );
-const modelUrl = Object.values(models)[0];
-const poster = Object.values(posters)[0]?.default;
+
+const altKeys = ['home.model.1.alt', 'home.model.2.alt', 'home.model.3.alt'] as const;
+const slots = altKeys.map((altKey, index) => {
+  const n = index + 1;
+  const poster = Object.entries(posters).find(([path]) => path.includes(`/hero-${n}-poster.`))?.[1]
+    .default;
+  return { n, alt: t(altKey), src: models[`../../assets/models/hero-${n}.glb`], poster };
+});
 ---
 
 <section class="hero grid" aria-labelledby="hero-title">
@@ -36,42 +41,38 @@ const poster = Object.values(posters)[0]?.default;
     {site.claim}
   </h1>
 
-  {modelUrl ? (
-    <figure
-      class="stage is-model"
-      data-model-stage
-      data-model-src={modelUrl}
-      role="img"
-      aria-label={t('home.model.alt')}
-    >
-      <div class="field" aria-hidden="true" />
-      {poster && (
-        <Picture
-          class="poster"
-          src={poster}
-          formats={['avif', 'webp']}
-          widths={[480, 720, 960, 1280]}
-          sizes="(min-width: 1024px) 42vw, (min-width: 600px) 66vw, 92vw"
-          alt=""
-          loading="eager"
-          fetchpriority="high"
-        />
-      )}
-    </figure>
-  ) : (
-    <figure class="stage is-arch">
-      <div class="field" aria-hidden="true" />
-      <Picture
-        src={entrance}
-        formats={['avif', 'webp']}
-        widths={[480, 720, 960, 1280, 1600]}
-        sizes="(min-width: 1024px) 42vw, (min-width: 600px) 66vw, 92vw"
-        alt={t('home.image.alt')}
-        loading="eager"
-        fetchpriority="high"
-      />
-    </figure>
-  )}
+  <div class="models">
+    {slots.map((slot) =>
+      slot.src ? (
+        <figure
+          class={`stage slot-${slot.n}`}
+          data-model-stage
+          data-model-src={slot.src}
+          role="img"
+          aria-label={slot.alt}
+        >
+          {slot.poster && (
+            <Picture
+              class="poster"
+              src={slot.poster}
+              formats={['avif', 'webp']}
+              widths={slot.n === 1 ? [480, 720, 960, 1280] : [320, 480, 720]}
+              sizes={
+                slot.n === 1 ? '(min-width: 1024px) 50vw, 92vw' : '(min-width: 1024px) 25vw, 46vw'
+              }
+              alt=""
+              loading={slot.n === 1 ? 'eager' : 'lazy'}
+              fetchpriority={slot.n === 1 ? 'high' : 'auto'}
+            />
+          )}
+        </figure>
+      ) : (
+        <div class={`stage slot-${slot.n} is-pending`}>
+          <span class="pending t-small">{t('home.model.pending')}</span>
+        </div>
+      ),
+    )}
+  </div>
 
   <div class="intro">
     <p class="lead">{t('home.intro')}</p>
@@ -82,7 +83,7 @@ const poster = Object.values(posters)[0]?.default;
 <script>
   import type { HeroModel } from './hero-model';
 
-  let mounted: HeroModel | undefined;
+  let mounted: HeroModel[] = [];
 
   function canRender3d(): boolean {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
@@ -99,29 +100,31 @@ const poster = Object.values(posters)[0]?.default;
   }
 
   document.addEventListener('astro:page-load', () => {
-    const stage = document.querySelector<HTMLElement>('[data-model-stage]');
-    const src = stage?.dataset.modelSrc;
-    if (!stage || !src || !canRender3d()) return;
+    const stages = document.querySelectorAll<HTMLElement>('[data-model-stage]');
+    if (!stages.length || !canRender3d()) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      whenIdle(async () => {
-        try {
-          const { mountHeroModel } = await import('./hero-model');
-          if (!stage.isConnected) return;
-          mounted = await mountHeroModel(stage, src);
-        } catch (error) {
-          console.warn('3D model could not be loaded, keeping the still image.', error);
-        }
-      });
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const stage = entry.target as HTMLElement;
+        observer.unobserve(stage);
+        whenIdle(async () => {
+          try {
+            const { mountHeroModel } = await import('./hero-model');
+            if (!stage.isConnected) return;
+            mounted.push(await mountHeroModel(stage, stage.dataset.modelSrc!));
+          } catch (error) {
+            console.warn('3D model could not be loaded, keeping the still image.', error);
+          }
+        });
+      }
     });
-    observer.observe(stage);
+    stages.forEach((stage) => observer.observe(stage));
   });
 
   document.addEventListener('astro:before-swap', () => {
-    mounted?.destroy();
-    mounted = undefined;
+    mounted.forEach((model) => model.destroy());
+    mounted = [];
   });
 </script>
 
@@ -138,37 +141,40 @@ const poster = Object.values(posters)[0]?.default;
     max-inline-size: 12ch;
   }
 
-  .stage {
-    position: relative;
+  /* The large model on top, two smaller ones side by side beneath it. */
+  .models {
     grid-column: 1 / -1;
-    aspect-ratio: 3 / 4;
-    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: clamp(14rem, 36svh, 22rem) clamp(8rem, 18svh, 12rem);
+    gap: var(--space-2);
   }
 
-  /* The scanned mask is roughly square, so a fixed height keeps it in the first screen. */
-  .stage.is-model {
-    aspect-ratio: auto;
-    block-size: clamp(16rem, 46svh, 26rem);
+  .stage {
+    position: relative;
+    min-inline-size: 0;
+  }
+
+  .slot-1 {
+    grid-column: 1 / -1;
   }
 
   .stage :global(img) {
     inline-size: 100%;
     block-size: 100%;
-    object-fit: cover;
-    object-position: 50% 40%;
-  }
-
-  .is-arch :global(img) {
-    /* Semicircular arch on a 3:4 frame: vertical radius = half width / height = 37.5% */
-    border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0;
-  }
-
-  .is-model :global(.poster) {
     object-fit: contain;
+  }
+
+  .stage :global(picture) {
+    display: block;
+    block-size: 100%;
+  }
+
+  .stage :global(.poster) {
     transition: opacity var(--duration-medium) var(--ease-out);
   }
 
-  .is-model :global(.model-canvas) {
+  .stage :global(.model-canvas) {
     position: absolute;
     inset: 0;
     inline-size: 100%;
@@ -177,19 +183,23 @@ const poster = Object.values(posters)[0]?.default;
     transition: opacity var(--duration-medium) var(--ease-out);
   }
 
-  .is-model:global(.is-live) :global(.model-canvas) {
+  .stage:global(.is-live) :global(.model-canvas) {
     opacity: 1;
   }
 
-  .is-model:global(.is-live) :global(.poster) {
+  .stage:global(.is-live) :global(.poster) {
     opacity: 0;
   }
 
-  .field {
-    position: absolute;
-    inset: var(--space-6) calc(-1 * var(--grid-margin)) calc(-1 * var(--space-6)) 30%;
-    z-index: -1;
-    background: var(--color-surface);
+  .is-pending {
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-2);
+    background: rgb(30 36 40 / 0.05);
+  }
+
+  .pending {
+    color: rgb(30 36 40 / 0.6);
   }
 
   .intro {
@@ -205,88 +215,49 @@ const poster = Object.values(posters)[0]?.default;
     font-weight: var(--weight-strong);
   }
 
-  .is-model .field {
-    inset: var(--space-4) calc(-1 * var(--grid-margin)) calc(-1 * var(--space-3)) 35%;
-  }
-
   @media (min-width: 600px) {
     .hero {
       align-items: end;
     }
 
-    .stage {
-      grid-column: 3 / span 5;
-    }
-
-    .stage.is-model {
-      grid-column: 5 / span 4;
+    .models {
+      grid-column: 4 / -1;
       grid-row: 2;
-      block-size: clamp(20rem, 48svh, 30rem);
-    }
-
-    .is-model ~ .intro {
-      grid-column: 1 / span 4;
-      grid-row: 2;
+      grid-template-rows: clamp(16rem, 34svh, 22rem) clamp(10rem, 20svh, 13rem);
     }
 
     .intro {
-      grid-column: 1 / span 6;
-      margin-block-start: var(--space-6);
+      grid-column: 1 / span 3;
+      grid-row: 2;
     }
   }
 
   @media (min-width: 1024px) {
     .hero {
+      grid-template-rows: 1fr 1fr;
       row-gap: 0;
-      grid-template-rows: auto 1fr;
       padding-block: var(--space-4) var(--space-6);
     }
 
     .claim {
-      grid-column: 1 / span 7;
+      grid-column: 1 / span 6;
       grid-row: 1;
+      align-self: end;
       max-inline-size: none;
     }
 
-    .stage {
-      grid-column: 7 / span 5;
-      grid-row: 2;
-      margin-block-start: var(--space-6);
-    }
-
-    .stage.is-model {
-      grid-column: 8 / span 5;
+    .models {
+      grid-column: 7 / -1;
       grid-row: 1 / span 2;
       align-self: center;
-      block-size: clamp(24rem, calc(100svh - 9rem), 40rem);
-      margin-block-start: 0;
+      grid-template-rows:
+        clamp(15rem, calc(58svh - 6rem), 26rem)
+        clamp(10rem, calc(36svh - 4rem), 16rem);
     }
 
-    .field {
-      inset: 25% calc(-1 * var(--grid-margin)) calc(-1 * var(--space-8)) 40%;
-    }
-
-    .is-model .field {
-      inset: 18% calc(-1 * var(--grid-margin)) 6% 30%;
-    }
-
-    .intro,
-    .is-model ~ .intro {
+    .intro {
       grid-column: 1 / span 5;
       grid-row: 2;
-      align-self: end;
-      margin-block-start: var(--space-6);
-    }
-
-    .hero:has(.is-model) {
-      grid-template-rows: 1fr 1fr;
-    }
-
-    .hero:has(.is-model) .claim {
-      align-self: end;
-    }
-
-    .is-model ~ .intro {
       align-self: start;
       margin-block-start: var(--space-4);
     }
