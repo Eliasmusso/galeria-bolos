@@ -76,7 +76,12 @@ const slots = altKeys.map((altKey, index) => {
 
   <div class="intro">
     <p class="lead">{t('home.intro')}</p>
-    <p class="place t-small">{t('footer.location')}</p>
+    <p class="place t-small">
+      <a href={site.location.mapUrl} target="_blank" rel="noopener" title={t('location.map')}>
+        {t('footer.location')}
+        <span class="visually-hidden">({t('location.map')})</span>
+      </a>
+    </p>
   </div>
 </section>
 
@@ -207,12 +212,29 @@ const slots = altKeys.map((altKey, index) => {
   }
 
   .lead {
-    font-size: var(--step-body);
+    max-inline-size: 44ch;
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+    line-height: 1.45;
   }
 
   .place {
     margin-block-start: var(--space-2);
     font-weight: var(--weight-strong);
+  }
+
+  .place a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: color var(--duration-short) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .place a:hover {
+      color: var(--color-link);
+      text-decoration-thickness: 2px;
+    }
   }
 
   @media (min-width: 600px) {

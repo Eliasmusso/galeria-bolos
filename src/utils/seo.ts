@@ -87,6 +87,7 @@ export function gallerySchema(siteUrl: URL, options: { image?: string } = {}): J
     image: options.image ? absolute(options.image, siteUrl) : undefined,
     address,
     geo: location.geo ? { '@type': 'GeoCoordinates', ...location.geo } : undefined,
+    hasMap: location.mapUrl,
     openingHoursSpecification,
     telephone: contact.phone,
     email: contact.email,

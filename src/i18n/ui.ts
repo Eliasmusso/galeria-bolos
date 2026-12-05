@@ -43,6 +43,7 @@ export const ui = {
     'garden.image.alt':
       'Inner garden of Galería Bolós: ferns and potted plants hang on a white wall under a bamboo pergola, three white cast-iron chairs stand around a small table on a pebble and brick floor.',
     'footer.location': 'Zona Colonial, Santo Domingo, Dominican Republic',
+    'location.map': 'Open in Google Maps',
     'footer.shipping': 'We ship worldwide',
     'footer.hours': 'Opening hours',
     'footer.localtime': 'Local time in Santo Domingo',
@@ -111,6 +112,7 @@ export const ui = {
     'garden.image.alt':
       'Jardín interior de Galería Bolós: helechos y plantas en macetas cuelgan de una pared blanca bajo una pérgola de bambú, tres sillas blancas de hierro fundido rodean una mesita sobre un suelo de piedras y ladrillo.',
     'footer.location': 'Zona Colonial, Santo Domingo, República Dominicana',
+    'location.map': 'Abrir en Google Maps',
     'footer.shipping': 'Enviamos a todo el mundo',
     'footer.hours': 'Horario',
     'footer.localtime': 'Hora local en Santo Domingo',

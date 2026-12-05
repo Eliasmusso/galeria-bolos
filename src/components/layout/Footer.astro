@@ -20,7 +20,10 @@ const hasHours = site.openingHours.length > 0;
       <p>
         {site.name}
         <br />
-        {t('footer.location')}
+        <a href={site.location.mapUrl} target="_blank" rel="noopener" title={t('location.map')}>
+          {t('footer.location')}
+          <span class="visually-hidden">({t('location.map')})</span>
+        </a>
       </p>
       {!isTodo(site.location.streetAddress) && <p>{site.location.streetAddress}</p>}
     </div>
@@ -79,6 +82,18 @@ const hasHours = site.openingHours.length > 0;
 
   .footer .grid {
     row-gap: var(--space-4);
+  }
+
+  .footer a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (hover: hover) {
+    .footer a:hover {
+      text-decoration-thickness: 2px;
+    }
   }
 
   .claim {

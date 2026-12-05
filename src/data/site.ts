@@ -27,6 +27,7 @@ export const site = {
     countryCode: 'DO',
     streetAddress: 'TODO: street address',
     postalCode: 'TODO: postal code',
+    mapUrl: 'https://share.google/NIaHruHNHRqQqWR97',
     /** TODO: exact coordinates of the gallery */
     geo: null as { latitude: number; longitude: number } | null,
   },
