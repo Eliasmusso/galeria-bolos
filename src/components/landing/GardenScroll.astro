@@ -27,14 +27,12 @@ const words = t('garden.title').split(' ');
 
   <div class="overlay grid">
     <h2 id="garden-title" class="words">
-      {
-        words.map((word, index) => (
-          <>
-            <span class="word">{word}</span>
-            {index < words.length - 1 && ' '}
-          </>
-        ))
-      }
+      {words.map((word, index) => (
+        <>
+          <span class="word">{word}</span>
+          {index < words.length - 1 && ' '}
+        </>
+      ))}
     </h2>
     <p class="text">{t('garden.text')}</p>
   </div>
