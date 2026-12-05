@@ -1,0 +1,105 @@
+/*
+  Design tokens for Galería Bolós.
+  Swiss typographic system: one modular grid, an 8px baseline, four type sizes.
+  Colours are taken from the building itself, each with one role.
+
+  Breakpoints (mobile first, min-width; custom properties cannot be used in media queries):
+    600px  tablet / iPad portrait
+    1024px iPad landscape / laptop
+    1366px desktop
+    1800px wide
+*/
+
+:root {
+  /* Palette */
+  --lime: #f3f4f1; /* whitewashed walls */
+  --slate: #1e2428; /* cement tile slate */
+  --cobalt: #2347a0; /* tap-tap paint */
+  --palm: #2c5e45; /* courtyard palms */
+  --ochre: #d6a033; /* tile ochre, never for text */
+
+  /* Roles */
+  --color-bg: var(--lime);
+  --color-text: var(--slate);
+  --color-link: var(--cobalt);
+  --color-surface: var(--palm);
+  --color-on-surface: var(--lime);
+  --color-mark: var(--ochre);
+  --color-focus: var(--cobalt);
+
+  /* Type families */
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Black', system-ui, sans-serif;
+  --font-text: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Type scale: four steps only */
+  --step-display: clamp(3.25rem, 1rem + 9.5vw, 11rem);
+  --step-headline: clamp(1.875rem, 1.2rem + 2.6vw, 3.75rem);
+  --step-body: clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem);
+  --step-small: 0.9375rem;
+
+  --leading-display: 0.9;
+  --leading-headline: 1.05;
+  --leading-body: 1.6;
+  --leading-small: 1.5;
+
+  --tracking-display: -0.035em;
+  --tracking-headline: -0.02em;
+
+  --weight-display: 800;
+  --weight-headline: 700;
+  --weight-body: 400;
+  --weight-strong: 600;
+
+  --measure: 65ch;
+
+  /* Baseline and spacing, all multiples of 8px */
+  --baseline: 8px;
+  --space-1: calc(var(--baseline) * 1);
+  --space-2: calc(var(--baseline) * 2);
+  --space-3: calc(var(--baseline) * 3);
+  --space-4: calc(var(--baseline) * 4);
+  --space-6: calc(var(--baseline) * 6);
+  --space-8: calc(var(--baseline) * 8);
+  --space-12: calc(var(--baseline) * 12);
+  --section-space: clamp(6rem, 14vw, 14rem);
+
+  /* Grid */
+  --grid-columns: 4;
+  --grid-gutter: var(--space-2);
+  --grid-margin: max(var(--space-2), env(safe-area-inset-left));
+  --grid-max: 1760px;
+  --bento-gap: var(--space-1);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --duration-short: 180ms;
+  --duration-medium: 420ms;
+
+  /* Layering */
+  --z-header: 50;
+  --z-overlay: 100;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --grid-columns: 8;
+    --grid-gutter: var(--space-3);
+    --grid-margin: max(var(--space-4), env(safe-area-inset-left));
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --grid-columns: 12;
+    --grid-gutter: var(--space-3);
+    --grid-margin: max(var(--space-6), env(safe-area-inset-left));
+    --bento-gap: var(--space-2);
+  }
+}
+
+@media (min-width: 1366px) {
+  :root {
+    --grid-gutter: var(--space-4);
+    --grid-margin: var(--space-8);
+  }
+}

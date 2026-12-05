@@ -1,0 +1,113 @@
+---
+import { isTodo, site } from '../../data/site';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const hasHours = site.openingHours.length > 0;
+---
+
+<footer class="footer">
+  <div class="grid">
+    <p class="claim t-headline">{site.claim}</p>
+
+    <div class="col">
+      <p>
+        {site.name}
+        <br />
+        {t('footer.location')}
+      </p>
+      {!isTodo(site.location.streetAddress) && <p>{site.location.streetAddress}</p>}
+    </div>
+
+    <div class="col">
+      <p>
+        {t('footer.localtime')}:{' '}
+        <time
+          class="local-time"
+          data-timezone={site.timeZone}
+          data-locale={lang === 'es' ? 'es-DO' : 'en-US'}
+        >
+          Santo Domingo
+        </time>
+      </p>
+      {hasHours && (
+        <p>
+          {t('footer.hours')}:{' '}
+          {site.openingHours.map((h) => `${h.days.join(', ')} ${h.opens}–${h.closes}`).join('; ')}
+        </p>
+      )}
+      <p>{t('footer.shipping')}</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function renderLocalTime() {
+    document.querySelectorAll<HTMLTimeElement>('.local-time').forEach((el) => {
+      const timeZone = el.dataset.timezone;
+      const locale = el.dataset.locale;
+      if (!timeZone) return;
+      el.textContent = new Intl.DateTimeFormat(locale, {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+      }).format(new Date());
+    });
+  }
+
+  let timer: number | undefined;
+  document.addEventListener('astro:page-load', () => {
+    renderLocalTime();
+    window.clearInterval(timer);
+    timer = window.setInterval(renderLocalTime, 30_000);
+  });
+</script>
+
+<style>
+  .footer {
+    margin-block-start: var(--section-space);
+    padding-block: var(--space-12) max(var(--space-8), env(safe-area-inset-bottom));
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+
+  .footer .grid {
+    row-gap: var(--space-4);
+  }
+
+  .claim {
+    grid-column: 1 / -1;
+    font-family: var(--font-display);
+    max-inline-size: none;
+  }
+
+  .col {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 600px) {
+    .col {
+      grid-column: span 4;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .claim {
+      grid-column: 1 / span 7;
+    }
+
+    .col:nth-of-type(1) {
+      grid-column: 8 / span 2;
+    }
+
+    .col:nth-of-type(2) {
+      grid-column: 10 / span 3;
+    }
+  }
+</style>

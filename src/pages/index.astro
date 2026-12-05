@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomePlaceholder from '../components/landing/HomePlaceholder.astro';
+import { useTranslations } from '../i18n/utils';
+import { gallerySchema, websiteSchema } from '../utils/seo';
+
+const lang = 'en';
+const t = useTranslations(lang);
+const siteUrl = Astro.site ?? new URL(Astro.url.origin);
+---
+
+<BaseLayout
+  lang={lang}
+  imageAlt={t('home.image.alt')}
+  jsonLd={[websiteSchema(siteUrl, lang), gallerySchema(siteUrl)]}
+>
+  <HomePlaceholder lang={lang} />
+</BaseLayout>

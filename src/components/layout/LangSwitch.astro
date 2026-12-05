@@ -1,0 +1,59 @@
+---
+import { languages, type Lang } from '../../i18n/ui';
+import { alternatesFor, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const alternates = alternatesFor(Astro.url.pathname);
+const fallback: Record<Lang, string> = { en: '/', es: '/es/' };
+
+const items = (Object.keys(languages) as Lang[]).map((code) => ({
+  code,
+  href: alternates[code] ?? fallback[code],
+  current: code === lang,
+}));
+---
+
+<nav class="lang" aria-label={t('lang.label')}>
+  {items.map((item) =>
+    item.current ? (
+      <span aria-current="true" lang={item.code}>
+        {item.code.toUpperCase()}
+      </span>
+    ) : (
+      <a href={item.href} hreflang={item.code} lang={item.code} title={t('lang.switch')}>
+        {item.code.toUpperCase()}
+      </a>
+    ),
+  )}
+</nav>
+
+<style>
+  .lang {
+    display: flex;
+    gap: var(--space-1);
+    font-size: var(--step-small);
+    font-weight: var(--weight-strong);
+  }
+
+  .lang a,
+  .lang span {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+
+  .lang span {
+    color: var(--color-text);
+  }
+
+  .lang a {
+    color: var(--color-link);
+    text-decoration: none;
+  }
+</style>

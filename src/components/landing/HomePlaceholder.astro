@@ -1,0 +1,125 @@
+---
+import { Picture } from 'astro:assets';
+import { site } from '../../data/site';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import entrance from '../../assets/images/space/galeria-bolos-entrance-zona-colonial.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="hero grid" aria-labelledby="hero-title">
+  <h1 id="hero-title" class="claim">
+    {site.claim}
+  </h1>
+
+  <figure class="arch">
+    <div class="field" aria-hidden="true"></div>
+    <Picture
+      src={entrance}
+      formats={['avif', 'webp']}
+      widths={[480, 720, 960, 1280, 1600]}
+      sizes="(min-width: 1024px) 42vw, (min-width: 600px) 66vw, 92vw"
+      alt={t('home.image.alt')}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </figure>
+
+  <div class="intro">
+    <p class="lead">{t('home.intro')}</p>
+    <p class="place t-small">{t('footer.location')}</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block-start: var(--space-8);
+    row-gap: var(--space-6);
+  }
+
+  .claim {
+    grid-column: 1 / -1;
+    font-stretch: 88%;
+    max-inline-size: 12ch;
+  }
+
+  .arch {
+    position: relative;
+    grid-column: 1 / -1;
+    isolation: isolate;
+  }
+
+  .arch :global(img) {
+    inline-size: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: 50% 40%;
+    /* Semicircular arch on a 3:4 frame: vertical radius = half width / height = 37.5% */
+    border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0;
+  }
+
+  .field {
+    position: absolute;
+    inset: var(--space-6) calc(-1 * var(--grid-margin)) calc(-1 * var(--space-6)) 30%;
+    z-index: -1;
+    background: var(--color-surface);
+  }
+
+  .intro {
+    grid-column: 1 / -1;
+  }
+
+  .lead {
+    font-size: var(--step-body);
+  }
+
+  .place {
+    margin-block-start: var(--space-3);
+    font-weight: var(--weight-strong);
+  }
+
+  @media (min-width: 600px) {
+    .arch {
+      grid-column: 3 / span 5;
+    }
+
+    .intro {
+      grid-column: 1 / span 6;
+      margin-block-start: var(--space-6);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      row-gap: 0;
+    }
+
+    .claim {
+      grid-row: 1;
+      max-inline-size: none;
+    }
+
+    .arch {
+      grid-column: 7 / span 5;
+      grid-row: 2;
+      margin-block-start: var(--space-6);
+    }
+
+    .field {
+      inset: 25% calc(-1 * var(--grid-margin)) calc(-1 * var(--space-8)) 40%;
+    }
+
+    .intro {
+      grid-column: 1 / span 4;
+      grid-row: 2;
+      align-self: end;
+      margin-block-start: 0;
+    }
+  }
+</style>

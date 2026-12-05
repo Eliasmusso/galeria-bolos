@@ -1,0 +1,29 @@
+---
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<a class="skip-link" href="#main">
+  {label}
+</a>
+
+<style>
+  .skip-link {
+    position: fixed;
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    z-index: var(--z-overlay);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+</style>
